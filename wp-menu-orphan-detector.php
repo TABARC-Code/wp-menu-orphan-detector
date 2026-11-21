@@ -487,7 +487,7 @@ if ( ! class_exists( 'WP_Menu_Orphan_Detector' ) ) {
                     width: 18px;
                     height: 18px;
                     margin-right: 6px;
-                    background-image: url('<?php echo $icon_url; ?>');
+                    background-image: url('<?php echo esc_url( $icon_url ); ?>');
                     background-repeat: no-repeat;
                     background-size: contain;
                 }

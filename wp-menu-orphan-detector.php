@@ -90,8 +90,7 @@ if ( ! class_exists( 'WP_Menu_Orphan_Detector' ) ) {
             <div class="wrap">
                 <h1><?php esc_html_e( 'Menu Orphan Detector', 'wp-menu-orphan-detector' ); ?></h1>
                 <p>
-                    This screen inspects all nav menus and tries to answer a simple question:
-                    how many of these links still point at something that exists.
+                    <?php esc_html_e( 'This screen inspects all nav menus and tries to answer a simple question: how many of these links still point at something that exists.', 'wp-menu-orphan-detector' ); ?>
                 </p>
 
                 <h2><?php esc_html_e( 'Summary', 'wp-menu-orphan-detector' ); ?></h2>
@@ -99,22 +98,19 @@ if ( ! class_exists( 'WP_Menu_Orphan_Detector' ) ) {
 
                 <h2><?php esc_html_e( 'Items pointing at missing content', 'wp-menu-orphan-detector' ); ?></h2>
                 <p>
-                    These menu items claim to point at posts or terms that no longer exist,
-                    or have been moved out of public view. Users clicking these see nothing helpful.
+                    <?php esc_html_e( 'These menu items claim to point at posts or terms that no longer exist, or have been moved out of public view. Users clicking these see nothing helpful.', 'wp-menu-orphan-detector' ); ?>
                 </p>
                 <?php $this->render_missing_items_table( $report ); ?>
 
                 <h2><?php esc_html_e( 'Items with missing parents', 'wp-menu-orphan-detector' ); ?></h2>
                 <p>
-                    These are child items whose parent menu item is missing or points at missing content.
-                    They may still render, but the hierarchy is broken and confusing.
+                    <?php esc_html_e( 'These are child items whose parent menu item is missing or points at missing content. They may still render, but the hierarchy is broken and confusing.', 'wp-menu-orphan-detector' ); ?>
                 </p>
                 <?php $this->render_orphan_children_table( $report ); ?>
 
                 <h2><?php esc_html_e( 'Internal custom URLs that look suspicious', 'wp-menu-orphan-detector' ); ?></h2>
                 <p>
-                    These custom link menu items use an internal URL that does not appear to match any post,
-                    page or term on the site. This is a best effort guess, not a guarantee.
+                    <?php esc_html_e( 'These custom link menu items use an internal URL that does not appear to match any post, page or term on the site. This is a best effort guess, not a guarantee.', 'wp-menu-orphan-detector' ); ?>
                 </p>
                 <?php $this->render_suspicious_custom_table( $report ); ?>
             </div>
@@ -273,6 +269,12 @@ if ( ! class_exists( 'WP_Menu_Orphan_Detector' ) ) {
 
             $home = home_url();
             if ( stripos( $url, $home ) !== 0 ) {
+                return '';
+            }
+
+            // Stop lookalike hosts such as example.com.other.test being treated as internal.
+            $next_char = substr( $url, strlen( $home ), 1 );
+            if ( '' !== $next_char && ! in_array( $next_char, array( '/', '?', '#' ), true ) ) {
                 return '';
             }
 
